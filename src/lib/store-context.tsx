@@ -55,10 +55,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    setCart(safeParse<CartItem[]>(window.localStorage.getItem(CART_KEY), []));
-    setWishlist(safeParse<number[]>(window.localStorage.getItem(WISHLIST_KEY), []));
-    setOrders(safeParse<OrderRecord[]>(window.localStorage.getItem(ORDERS_KEY), []));
-    setHydrated(true);
+    const raf = window.requestAnimationFrame(() => {
+      setCart(safeParse<CartItem[]>(window.localStorage.getItem(CART_KEY), []));
+      setWishlist(safeParse<number[]>(window.localStorage.getItem(WISHLIST_KEY), []));
+      setOrders(safeParse<OrderRecord[]>(window.localStorage.getItem(ORDERS_KEY), []));
+      setHydrated(true);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {

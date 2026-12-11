@@ -25,6 +25,7 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://homemore.mn"),
   title: {
     default: "Home&more — Амьдрал илүү хялбар боллоо · Гэр Ахуй & Урлагийн Декор Галерей",
     template: "%s · Home&more Mongolia",
