@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  /* Home&more Majolica Gallery Palette — rooted in official #2B1C5A aubergine + ceramic glazes */
+  --bg-alabaster: #FAF6EF;
+  --bg-travertine: #F2EAE0;
+  --bg-plinth: #FFFFFF;
+  --aubergine: #2B1C5A;
+  --aubergine-deep: #1B113B;
+  --ink: #19142B;
+  --ink-muted: #5E5573;
+  --citrus: #E86F2D;
+  --coral: #D94F3D;
+  --celadon: #4E7C6B;
+  --lemon: #E5B53B;
+  --blush: #E7B8C1;
+  --line-soft: rgba(43, 28, 90, 0.11);
+}
+
+@theme inline {
+  --color-alabaster: #FAF6EF;
+  --color-travertine: #F2EAE0;
+  --color-aubergine: #2B1C5A;
+  --color-aubergine-deep: #1B113B;
+  --color-ink: #19142B;
+  --color-ink-muted: #5E5573;
+  --color-citrus: #E86F2D;
+  --color-coral: #D94F3D;
+  --color-celadon: #4E7C6B;
+  --color-lemon: #E5B53B;
+  --color-blush: #E7B8C1;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-onest), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-alabaster);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink);
+  font-family: var(--font-onest), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Tactile ceramic glaze sheen hover */
+.glaze-card {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glaze-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px -18px rgba(43, 28, 90, 0.18);
+}
+
+/* Subtle architectural dot grid for museum plinth sections */
+.gallery-grid-bg {
+  background-image: radial-gradient(rgba(43, 28, 90, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Horizontal marquee for international brands */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Clean custom scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
