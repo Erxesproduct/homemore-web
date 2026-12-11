@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Onest } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store-context";
 import { Header } from "@/components/Header";
@@ -11,15 +11,15 @@ import { ToastBanner } from "@/components/ToastBanner";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-cormorant",
   display: "swap",
 });
 
-const onest = Onest({
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700"],
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-onest",
   display: "swap",
 });
@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="mn" className={`${cormorant.variable} ${onest.variable}`}>
+    <html lang="mn" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="min-h-screen bg-[#FAF6EF] text-[#19142B] antialiased selection:bg-[#E86F2D]/20 selection:text-[#2B1C5A]">
         <StoreProvider>
           <Header />
